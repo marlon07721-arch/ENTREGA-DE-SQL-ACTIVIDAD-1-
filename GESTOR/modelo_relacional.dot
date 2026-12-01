@@ -1,0 +1,28 @@
+digraph modelo_relacional {
+    graph [rankdir=LR, bgcolor="white", pad="0.4", nodesep="0.8", ranksep="1.4",
+           label="Modelo Relacional – gestion_empleados (3FN)", labelloc="t",
+           fontname="Helvetica-Bold", fontsize=18];
+    node  [shape=plaintext, fontname="Helvetica"];
+    edge  [fontname="Helvetica", fontsize=11, color="#444444"];
+
+    Departamentos [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="7">
+        <tr><td colspan="3" bgcolor="#1f4e79"><font color="white"><b>Departamentos</b></font></td></tr>
+        <tr><td bgcolor="#dde8f3"><b>Clave</b></td><td bgcolor="#dde8f3"><b>Campo</b></td><td bgcolor="#dde8f3"><b>Tipo</b></td></tr>
+        <tr><td port="id">PK</td><td align="left"><u>ID_Departamento</u></td><td align="left">INT AUTO_INCREMENT</td></tr>
+        <tr><td>UK</td><td align="left">Nombre_Departamento</td><td align="left">VARCHAR(100) NOT NULL</td></tr>
+      </table>>];
+
+    Empleados [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="7">
+        <tr><td colspan="3" bgcolor="#2e7d32"><font color="white"><b>Empleados</b></font></td></tr>
+        <tr><td bgcolor="#e3f1e4"><b>Clave</b></td><td bgcolor="#e3f1e4"><b>Campo</b></td><td bgcolor="#e3f1e4"><b>Tipo</b></td></tr>
+        <tr><td>PK</td><td align="left"><u>ID_Empleado</u></td><td align="left">INT AUTO_INCREMENT</td></tr>
+        <tr><td></td><td align="left">Nombre_Empleado</td><td align="left">VARCHAR(150) NOT NULL</td></tr>
+        <tr><td></td><td align="left">Cargo</td><td align="left">VARCHAR(100) NOT NULL</td></tr>
+        <tr><td></td><td align="left">Salario</td><td align="left">DECIMAL(12,2) CHECK &gt; 0</td></tr>
+        <tr><td>FK</td><td align="left"><i>ID_Departamento</i></td><td port="fk" align="left">INT NOT NULL</td></tr>
+      </table>>];
+
+    Empleados:fk:e -> Departamentos:id:w [label="  N : 1  ", arrowhead=normal];
+}

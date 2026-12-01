@@ -1,0 +1,13 @@
+erDiagram
+    DEPARTAMENTOS ||--o{ EMPLEADOS : "tiene"
+    DEPARTAMENTOS {
+        INT ID_Departamento PK "AUTO_INCREMENT"
+        VARCHAR(100) Nombre_Departamento UK "NOT NULL"
+    }
+    EMPLEADOS {
+        INT ID_Empleado PK "AUTO_INCREMENT"
+        VARCHAR(150) Nombre_Empleado "NOT NULL"
+        VARCHAR(100) Cargo "NOT NULL"
+        DECIMAL Salario "(12,2) NOT NULL, CHECK > 0"
+        INT ID_Departamento FK "NOT NULL"
+    }
